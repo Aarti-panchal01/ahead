@@ -64,7 +64,7 @@ test("own photo opens the full catalogue without ever borrowing a model face", a
   await expect(page.getByText("Shown on our model")).toHaveCount(0);
 });
 
-test("live-mode own photo auto-starts all 16 lookbook previews together", async ({ page }) => {
+test("live-mode own photo queues all 16 lookbook previews and pays for one at a time", async ({ page }) => {
   let creates = 0;
   await page.route("**/api/status", (route) => route.fulfill({
     json: { mode: "live", servingRecordings: false, remainingToday: 40, testerRequired: false },
@@ -87,13 +87,15 @@ test("live-mode own photo auto-starts all 16 lookbook previews together", async 
   await page.getByRole("button", { name: "Show my matches" }).click();
 
   await expect(cards(page)).toHaveCount(12);
-  await expect.poll(() => creates, { timeout: 20_000 }).toBe(16);
+  await expect.poll(() => creates, { timeout: 20_000 }).toBe(1);
   await expect(page.getByText("Preparing all 16 previews on your photo.")).toBeVisible();
   await expect(cards(page).getByRole("button", { name: "See this look on me" })).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath("ahead-live-preview-queue.png") });
   await page.getByRole("tab", { name: "Wraps & caps" }).click();
   await expect(cards(page)).toHaveCount(4);
   await page.screenshot({ path: test.info().outputPath("ahead-live-headwear-queue.png") });
+  // The first preview never finishes here, so the second paid request must not have started.
+  expect(creates).toBe(1);
 });
 
 test("sample lookbook: results with checks, brows, headwear, compare, match card, brief", async ({ page }) => {
