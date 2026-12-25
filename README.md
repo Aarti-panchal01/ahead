@@ -168,6 +168,23 @@ Never commit `.env.local` or put the key in client code, screenshots, or public 
 | `docs/ARCHITECTURE.md` | System boundaries and request sequences. |
 | `docs/api-truth-table.md` | API experiments, results, and product decisions. |
 
+## The story
+
+**Why I built it.** I built it alone for the YouCam hackathon in October and November 2026. It didn't win.
+
+**What I learned**
+
+- Test a paid service before designing around it. My notes on what it can and can't do shaped the whole product
+- Write differently for someone in a hard moment: plain words, consent first, no pressure
+- A person's photo needs a clear plan for when it is deleted
+
+**With more time**
+
+- Talk to specialists and people who have been through hair loss, before adding features
+- Replace the example catalogue with real products from a wig shop
+
+**Where it stands.** Finished, and live. The styles are examples, not products you can buy.
+
 ## Licence
 
 MIT
