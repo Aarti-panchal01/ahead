@@ -136,6 +136,6 @@ test("daily cap explains the pause and keeps every style card explicit without c
   await page.getByRole("radio", { name: "Most or all has fallen out" }).check();
   await page.getByRole("button", { name: "Show my matches" }).click();
   await expect(page.getByText("Live previews have reached today's limit. Your photo stays on this device; try again tomorrow.")).toBeVisible();
-  await expect(cards(page).getByRole("status").filter({ hasText: "Daily preview limit reached. Try this style when it resets." })).toHaveCount(12);
+  await expect(cards(page).getByRole("img", { name: /^Personalized preview unavailable for / })).toHaveCount(12);
   expect(creates).toBe(0);
 });

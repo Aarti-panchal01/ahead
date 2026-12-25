@@ -73,7 +73,7 @@ describe("GET /api/status", () => {
     expect(await (await statusRoute()).json()).toMatchObject({ servingRecordings: true, remainingToday: 0, reason: "daily_cap" });
   });
   it("live mode flips to recordings when the balance is at the reserve", async () => {
-    vi.stubEnv("YOUCAM_MODE", "live"); vi.stubEnv("YOUCAM_API_KEY", "k");
+    vi.stubEnv("YOUCAM_MODE", "live"); vi.stubEnv("YOUCAM_API_KEY", "k"); vi.stubEnv("AHEAD_RESERVE_UNITS", "150");
     fakeYoucam(150);
     expect(await (await statusRoute()).json()).toMatchObject({ servingRecordings: true, reason: "reserve" });
   });
@@ -117,6 +117,7 @@ describe("live mode: demo faces never go live", () => {
     expect(fy.creates()).toBe(1);
   });
   it("selfie at the daily cap or the reserve: plain message, never a recording", async () => {
+    vi.stubEnv("AHEAD_RESERVE_UNITS", "150");
     fakeYoucam(300);
     vi.stubEnv("AHEAD_DAILY_UNIT_CAP", "0");
     const r = await tryonRoute(await selfieReq());

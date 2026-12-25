@@ -24,6 +24,8 @@ async function audit(page: Page, screen: string) {
 }
 
 test("axe: landing, consent, capture and the honesty page", async ({ page }) => {
+  // Text fades in on load. Half-faded text fails the contrast rule, so check the finished screen.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Start with my photo" })).toBeVisible();
   await audit(page, "landing");

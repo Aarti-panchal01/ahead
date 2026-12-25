@@ -50,6 +50,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # The browser tests start the app from this folder (playwright.config.ts).
+          AHEAD_NEXT_DIST_DIR: .next-e2e
 
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
